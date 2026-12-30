@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "08d8ceb01ee751d7bac7",
+  "position": {
+    "x": 30,
+    "y": 15,
+    "width": 1200,
+    "height": 50,
+    "z": 180,
+    "tabOrder": 180
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Accepted records by hire year | simulated",
+                    "textStyle": {
+                      "fontSize": "23pt",
+                      "fontWeight": "bold",
+                      "color": "#17364B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

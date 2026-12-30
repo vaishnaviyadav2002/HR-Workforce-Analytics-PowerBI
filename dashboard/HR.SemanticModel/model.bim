@@ -1,0 +1,680 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"WorkbookPath\", \"EmployeeAudit\", \"Employees\", \"DimDepartment\", \"DimDate\", \"Issues\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-GB",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "WorkbookPath",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"C:\\HR_Project\\Data_Quality_Report.xlsx\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "65ffa7a9-2b4d-4de6-8da5-aac1f4270129"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "f672f84bdb4f5404868bb9375dd8c007",
+        "fromColumn": "Department",
+        "fromTable": "Employees",
+        "toColumn": "Department",
+        "toTable": "DimDepartment"
+      },
+      {
+        "name": "881ae20574585460a49d3498af75a72e",
+        "fromColumn": "HireDate",
+        "fromTable": "Employees",
+        "toColumn": "Date",
+        "toTable": "DimDate"
+      }
+    ],
+    "sourceQueryCulture": "en-GB",
+    "tables": [
+      {
+        "name": "Employees",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "EmployeeID",
+            "dataType": "string",
+            "lineageTag": "e78ab93aab1457bba0c6351429e38a68",
+            "sourceColumn": "EmployeeID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Department",
+            "dataType": "string",
+            "lineageTag": "bc2e12c3a47c53849d1463eeb1cb8482",
+            "sourceColumn": "Department",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Email",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "ce67280368b55eed8ee5ae097cd112a1",
+            "sourceColumn": "Email",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Phone",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "a629973ea843520ea4c676cfc5f9bd70",
+            "sourceColumn": "Phone",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DateOfBirth",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "isHidden": true,
+            "lineageTag": "0a87a8297f6355c08dfae1eb1e46193f",
+            "sourceColumn": "DateOfBirth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HireDate",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "84d2153673df5ccbb58947f6583459fe",
+            "sourceColumn": "HireDate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LeavingDate",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "56a0da2a55a251f883bf8990bfddbd57",
+            "sourceColumn": "LeavingDate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EmploymentStatus",
+            "dataType": "string",
+            "lineageTag": "0e17f4f70d4757a198c6f14a275fddf6",
+            "sourceColumn": "EmploymentStatus",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "JobRole",
+            "dataType": "string",
+            "lineageTag": "95c1c0b13f12525d9f7a974579f96909",
+            "sourceColumn": "JobRole",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Location",
+            "dataType": "string",
+            "lineageTag": "1c0c58ae22cd5bec8565783fb3f567da",
+            "sourceColumn": "Location",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "f7a6e64d1b055f129aafd2d9102aa220",
+        "measures": [
+          {
+            "name": "Total Employees",
+            "description": "Unique accepted people, not all source rows.",
+            "expression": "DISTINCTCOUNT(Employees[EmployeeID])",
+            "formatString": "0",
+            "lineageTag": "6c4befa8cc405ba98fbe1421d02fa7c0"
+          },
+          {
+            "name": "Active Headcount",
+            "description": "Accepted people with Active status at snapshot.",
+            "expression": "CALCULATE([Total Employees], Employees[EmploymentStatus] = \"Active\")",
+            "formatString": "0",
+            "lineageTag": "32f06585f7845193b3fdd47fadc3ab24"
+          },
+          {
+            "name": "Left Employees",
+            "description": "Accepted people marked Left, without a status filter.",
+            "expression": "[Total Employees] - [Active Headcount]",
+            "formatString": "0",
+            "lineageTag": "e6c48d4ed0115474b6c5bda515137567"
+          },
+          {
+            "name": "Active Departments",
+            "description": "Departments with accepted active employees.",
+            "expression": "CALCULATE(DISTINCTCOUNT(Employees[Department]), Employees[EmploymentStatus] = \"Active\")",
+            "formatString": "0",
+            "lineageTag": "e313f48d50d3503db5bee610ca0ae773"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Employees",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = EmployeeAudit,",
+                "    Accepted = Table.SelectRows(Source, each [Decision] = \"Accept\"),",
+                "    Columns = Table.SelectColumns(Accepted, {\"EmployeeID\",\"Department\",\"Email\",\"Phone\",\"DateOfBirth\",\"HireDate\",\"LeavingDate\",\"EmploymentStatus\",\"JobRole\",\"Location\"}),",
+                "    Types = Table.TransformColumnTypes(Columns, {{\"EmployeeID\",type text},{\"Department\",type text},{\"Email\",type text},{\"Phone\",type text},{\"DateOfBirth\",type date},{\"HireDate\",type date},{\"LeavingDate\",type date},{\"EmploymentStatus\",type text},{\"JobRole\",type text},{\"Location\",type text}}, \"en-GB\")",
+                "in",
+                "    Types"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "EmployeeAudit",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "EmployeeID",
+            "dataType": "string",
+            "lineageTag": "0dfc8475a22a569eabd73d3ab8365010",
+            "sourceColumn": "EmployeeID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RawDepartment",
+            "dataType": "string",
+            "lineageTag": "8ca24210662150359f1c25f34dbde340",
+            "sourceColumn": "RawDepartment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Email",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "ba5d8f139bd0510694cc5a27aca08422",
+            "sourceColumn": "Email",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Phone",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "76806f12598e536ab9863e7b0730ae48",
+            "sourceColumn": "Phone",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DateOfBirth",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "isHidden": true,
+            "lineageTag": "e85c018fd2ca512cb5f3678fbb89421c",
+            "sourceColumn": "DateOfBirth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HireDate",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "1b1d21341e1b5330b44a8c3f6a9c7a85",
+            "sourceColumn": "HireDate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LeavingDate",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "38a95c50223f58de893e145e88bb05da",
+            "sourceColumn": "LeavingDate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EmploymentStatus",
+            "dataType": "string",
+            "lineageTag": "d3bed16fcdf451f8b4972cbb2ff922e8",
+            "sourceColumn": "EmploymentStatus",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "JobRole",
+            "dataType": "string",
+            "lineageTag": "63f9532087a452af8b13fd7fb65a64f7",
+            "sourceColumn": "JobRole",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Location",
+            "dataType": "string",
+            "lineageTag": "263a829a4fc259718e4c44b50d30fd28",
+            "sourceColumn": "Location",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SourceRow",
+            "dataType": "int64",
+            "lineageTag": "b11af01cc0825fafb371d673ae4cba5c",
+            "sourceColumn": "SourceRow",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Copies",
+            "dataType": "int64",
+            "lineageTag": "d47ba820a11951f9b9c271999cbd7e52",
+            "sourceColumn": "Copies",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Department",
+            "dataType": "string",
+            "lineageTag": "920c16b3743e56679d6e51b3bf83bbe1",
+            "sourceColumn": "Department",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MissingEmail",
+            "dataType": "int64",
+            "lineageTag": "b87f3ad3244753cfb13028bda780fd90",
+            "sourceColumn": "MissingEmail",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MissingPhone",
+            "dataType": "int64",
+            "lineageTag": "e4b83981d00650f3835b38cced13aae7",
+            "sourceColumn": "MissingPhone",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MissingDOB",
+            "dataType": "int64",
+            "lineageTag": "00e559386b2f55d9a3969d7d98301431",
+            "sourceColumn": "MissingDOB",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DuplicateID",
+            "dataType": "int64",
+            "lineageTag": "21c68254dd465e33bcf7c6cb535d3ecc",
+            "sourceColumn": "DuplicateID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MissingID",
+            "dataType": "int64",
+            "lineageTag": "2750ad387ee255efb685d40a491e62f4",
+            "sourceColumn": "MissingID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "BadDepartment",
+            "dataType": "int64",
+            "lineageTag": "ad16501bbb5b5ae5838f17f9ba1dece4",
+            "sourceColumn": "BadDepartment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StillBadDepartment",
+            "dataType": "int64",
+            "lineageTag": "331836f7e47c504e9db32c79d106637a",
+            "sourceColumn": "StillBadDepartment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OtherIssues",
+            "dataType": "int64",
+            "lineageTag": "d7ed108424f4553abc85555a2eefe802",
+            "sourceColumn": "OtherIssues",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HasError",
+            "dataType": "int64",
+            "lineageTag": "00a34e0e99db57a48c9fd17106638c65",
+            "sourceColumn": "HasError",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AfterError",
+            "dataType": "int64",
+            "lineageTag": "cd166fbd9a2a58f097d44c9271d1b4b7",
+            "sourceColumn": "AfterError",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Decision",
+            "dataType": "string",
+            "lineageTag": "276e4bbc77285427a909cb15462b83df",
+            "sourceColumn": "Decision",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "ee35c13d003e53f297b402348bc86aac",
+        "measures": [
+          {
+            "name": "Raw Rows",
+            "description": "All source forms.",
+            "expression": "COUNTROWS(EmployeeAudit)",
+            "formatString": "0",
+            "lineageTag": "4d6f68ebcca85a198a62f1f35757c43a"
+          },
+          {
+            "name": "Affected Before",
+            "description": "Rows with at least one original error.",
+            "expression": "SUM(EmployeeAudit[HasError])",
+            "formatString": "0",
+            "lineageTag": "adee7b5a1a805a91ae72e460177aee7e"
+          },
+          {
+            "name": "Review Rows",
+            "description": "Rows with unresolved errors after approved correction.",
+            "expression": "SUM(EmployeeAudit[AfterError])",
+            "formatString": "0",
+            "lineageTag": "15eedfb98a2a55e1ad300d2ed25114a6"
+          },
+          {
+            "name": "Accepted Rows",
+            "description": "Rows passing all six checks.",
+            "expression": "[Raw Rows] - [Review Rows]",
+            "formatString": "0",
+            "lineageTag": "9e2cdcfddea8511984ffa806461ac055"
+          },
+          {
+            "name": "Repaired Rows",
+            "description": "Rows corrected, not rows merely quarantined.",
+            "expression": "[Affected Before] - [Review Rows]",
+            "formatString": "0",
+            "lineageTag": "955f7bb21962578cafdcfa7b15738b24"
+          },
+          {
+            "name": "Error Rate Before",
+            "description": "Before errors / original rows.",
+            "expression": "DIVIDE([Affected Before], [Raw Rows], 0)",
+            "formatString": "0.00%",
+            "lineageTag": "2d18e8be177351908ff8cdfe2105f341"
+          },
+          {
+            "name": "Error Rate After",
+            "description": "Unresolved errors / original rows.",
+            "expression": "DIVIDE([Review Rows], [Raw Rows], 0)",
+            "formatString": "0.00%",
+            "lineageTag": "c65ea23d7a925503ba6bff17a2e58e2e"
+          },
+          {
+            "name": "Score Before",
+            "description": "Share passing all rules before.",
+            "expression": "1 - [Error Rate Before]",
+            "formatString": "0.00%",
+            "lineageTag": "0ad8a946850e5d42aade81117a9e6990"
+          },
+          {
+            "name": "Score After",
+            "description": "Share passing all rules after.",
+            "expression": "1 - [Error Rate After]",
+            "formatString": "0.00%",
+            "lineageTag": "a7a7a709365d5e3a8bf799a8f4a40bae"
+          },
+          {
+            "name": "Extra Rows",
+            "description": "Nonblank ID rows minus distinct nonblank IDs.",
+            "expression": "COUNTROWS(FILTER(EmployeeAudit, EmployeeAudit[MissingID] = 0)) - CALCULATE(DISTINCTCOUNT(EmployeeAudit[EmployeeID]), EmployeeAudit[MissingID] = 0)",
+            "formatString": "0",
+            "lineageTag": "2b65dcef8a7e5cc2ae0257f815a0fbd5"
+          },
+          {
+            "name": "Issues Before",
+            "description": "Rows failing selected rule before correction.",
+            "expression": "SWITCH(SELECTEDVALUE(Issues[Issue]), \"Department\", SUM(EmployeeAudit[BadDepartment]), \"Email\", SUM(EmployeeAudit[MissingEmail]), \"Phone\", SUM(EmployeeAudit[MissingPhone]), \"Birth date\", SUM(EmployeeAudit[MissingDOB]), \"Repeated ID\", SUM(EmployeeAudit[DuplicateID]), \"Missing ID\", SUM(EmployeeAudit[MissingID]))",
+            "formatString": "0",
+            "lineageTag": "539bfe1a74355a5e98f94ce7dda1ab19"
+          },
+          {
+            "name": "Issues After",
+            "description": "Rows failing selected rule after correction.",
+            "expression": "IF(SELECTEDVALUE(Issues[Issue]) = \"Department\", SUM(EmployeeAudit[StillBadDepartment]), [Issues Before])",
+            "formatString": "0",
+            "lineageTag": "2d6d35635f2b58369617957676fdb4cf"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "EmployeeAudit",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Workbook = Excel.Workbook(File.Contents(WorkbookPath), null, true), Source = Workbook{[Item=\"Raw\", Kind=\"Table\"]}[Data],",
+                "    Rows = Table.AddIndexColumn(Source,\"SourceRow\",1,1,Int64.Type),",
+                "    Allowed = {\"IT\",\"Sales\",\"Operations\",\"Finance\",\"HR\"},",
+                "    tidy = (x) => if x=null then \"\" else Text.Trim(Text.From(x)),",
+                "    flag = (x) => if x then 1 else 0,",
+                "    IDs = Table.TransformColumns(Rows,{{\"EmployeeID\",tidy,type text}}),",
+                "    Counts = Table.Group(IDs,{\"EmployeeID\"},{{\"Copies\",each Table.RowCount(_),Int64.Type}}),",
+                "    Joined = Table.NestedJoin(IDs,{\"EmployeeID\"},Counts,{\"EmployeeID\"},\"Matches\"),",
+                "    Expanded = Table.ExpandTableColumn(Joined,\"Matches\",{\"Copies\"}),",
+                "    Original = Table.RenameColumns(Expanded,{{\"Department\",\"RawDepartment\"}}),",
+                "    Fixed = Table.AddColumn(Original,\"Department\",each if tidy([RawDepartment])=\"Ops\" then \"Operations\" else tidy([RawDepartment]),type text),",
+                "    A = Table.AddColumn(Fixed,\"MissingEmail\",each flag(tidy([Email])=\"\"),Int64.Type),",
+                "    B = Table.AddColumn(A,\"MissingPhone\",each flag(tidy([Phone])=\"\"),Int64.Type),",
+                "    C = Table.AddColumn(B,\"MissingDOB\",each flag(tidy([DateOfBirth])=\"\"),Int64.Type),",
+                "    D = Table.AddColumn(C,\"DuplicateID\",each flag([EmployeeID]<>\"\" and [Copies]>1),Int64.Type),",
+                "    E = Table.AddColumn(D,\"MissingID\",each flag([EmployeeID]=\"\"),Int64.Type),",
+                "    F = Table.AddColumn(E,\"BadDepartment\",each flag(not List.Contains(Allowed,[RawDepartment])),Int64.Type),",
+                "    G = Table.AddColumn(F,\"StillBadDepartment\",each flag(not List.Contains(Allowed,[Department])),Int64.Type),",
+                "    H = Table.AddColumn(G,\"OtherIssues\",each [MissingEmail]+[MissingPhone]+[MissingDOB]+[DuplicateID]+[MissingID],Int64.Type),",
+                "    I = Table.AddColumn(H,\"HasError\",each flag([OtherIssues]+[BadDepartment]>0),Int64.Type),",
+                "    J = Table.AddColumn(I,\"AfterError\",each flag([OtherIssues]+[StillBadDepartment]>0),Int64.Type),",
+                "    K = Table.AddColumn(J,\"Decision\",each if [AfterError]=1 then \"Review\" else \"Accept\",type text),",
+                "    Dates = Table.TransformColumnTypes(K,{{\"HireDate\",type date},{\"LeavingDate\",type date},{\"DateOfBirth\",type date},{\"Email\",type text},{\"Phone\",type text},{\"EmploymentStatus\",type text},{\"JobRole\",type text},{\"Location\",type text},{\"RawDepartment\",type text}},\"en-GB\")",
+                "in",
+                "    Dates",
+                ""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDepartment",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Department",
+            "dataType": "string",
+            "isKey": true,
+            "lineageTag": "b8b2b1ce12005cf8aa4d7c6cc9c3da14",
+            "sourceColumn": "Department",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "4de9b74d666c56629ef1e2943f01fb41",
+        "partitions": [
+          {
+            "name": "DimDepartment",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = #table(type table [Department=text], {{\"IT\"},{\"Sales\"},{\"Operations\"},{\"Finance\"},{\"HR\"}})",
+                "in",
+                "    Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "isKey": true,
+            "lineageTag": "c52dc208d0585d64af0b75fe983f5410",
+            "sourceColumn": "Date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "lineageTag": "0b17a9767f2c5829aa053182f5900e4c",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "lineageTag": "6535cc3dbe4b5ca6a6c9ef36d976a130",
+            "sortByColumn": "MonthNo",
+            "sourceColumn": "Month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthNo",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "17cc56cdcd7558b393311dbc57deb811",
+            "sourceColumn": "MonthNo",
+            "summarizeBy": "none"
+          }
+        ],
+        "dataCategory": "Time",
+        "lineageTag": "ea00112765ff5811870913ad4631dd39",
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Dates = List.Dates(#date(2010,1,1), Duration.Days(#date(2025,12,31)-#date(2010,1,1))+1, #duration(1,0,0,0)),",
+                "    Source = Table.FromList(Dates, Splitter.SplitByNothing(), {\"Date\"}),",
+                "    Typed = Table.TransformColumnTypes(Source,{{\"Date\", type date}}),",
+                "    Year = Table.AddColumn(Typed,\"Year\", each Date.Year([Date]), Int64.Type),",
+                "    Month = Table.AddColumn(Year,\"Month\", each Date.ToText([Date],\"MMM\",\"en-GB\"), type text),",
+                "    MonthNo = Table.AddColumn(Month,\"MonthNo\", each Date.Month([Date]), Int64.Type)",
+                "in",
+                "    MonthNo"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Issues",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Issue",
+            "dataType": "string",
+            "lineageTag": "2a94bc8bd91658ea999a888f23ec507e",
+            "sourceColumn": "Issue",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "4cdf947a19ab564cbf8224a29bfaac71",
+        "partitions": [
+          {
+            "name": "Issues",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = #table(type table [Issue=text], {{\"Department\"},{\"Email\"},{\"Phone\"},{\"Birth date\"},{\"Repeated ID\"},{\"Missing ID\"}})",
+                "in",
+                "    Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
