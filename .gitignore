@@ -1,0 +1,14 @@
+~$*
+*.db
+*.db-*
+*.sqlite
+*.tmp
+*.bak
+*.pbit
+.vscode/
+private/
+Thumbs.db
+**/.pbi/
+__pycache__/
+*.pyc
+.venv/
