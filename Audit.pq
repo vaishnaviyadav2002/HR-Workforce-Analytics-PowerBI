@@ -1,0 +1,26 @@
+let
+    Source = Excel.CurrentWorkbook(){[Name="Raw"]}[Content],
+    Rows = Table.AddIndexColumn(Source,"SourceRow",1,1,Int64.Type),
+    Allowed = {"IT","Sales","Operations","Finance","HR"},
+    tidy = (x) => if x=null then "" else Text.Trim(Text.From(x)),
+    flag = (x) => if x then 1 else 0,
+    IDs = Table.TransformColumns(Rows,{{"EmployeeID",tidy,type text}}),
+    Counts = Table.Group(IDs,{"EmployeeID"},{{"Copies",each Table.RowCount(_),Int64.Type}}),
+    Joined = Table.NestedJoin(IDs,{"EmployeeID"},Counts,{"EmployeeID"},"Matches"),
+    Expanded = Table.ExpandTableColumn(Joined,"Matches",{"Copies"}),
+    Original = Table.RenameColumns(Expanded,{{"Department","RawDepartment"}}),
+    Fixed = Table.AddColumn(Original,"Department",each if tidy([RawDepartment])="Ops" then "Operations" else tidy([RawDepartment]),type text),
+    A = Table.AddColumn(Fixed,"MissingEmail",each flag(tidy([Email])=""),Int64.Type),
+    B = Table.AddColumn(A,"MissingPhone",each flag(tidy([Phone])=""),Int64.Type),
+    C = Table.AddColumn(B,"MissingDOB",each flag(tidy([DateOfBirth])=""),Int64.Type),
+    D = Table.AddColumn(C,"DuplicateID",each flag([EmployeeID]<>"" and [Copies]>1),Int64.Type),
+    E = Table.AddColumn(D,"MissingID",each flag([EmployeeID]=""),Int64.Type),
+    F = Table.AddColumn(E,"BadDepartment",each flag(not List.Contains(Allowed,[RawDepartment])),Int64.Type),
+    G = Table.AddColumn(F,"StillBadDepartment",each flag(not List.Contains(Allowed,[Department])),Int64.Type),
+    H = Table.AddColumn(G,"OtherIssues",each [MissingEmail]+[MissingPhone]+[MissingDOB]+[DuplicateID]+[MissingID],Int64.Type),
+    I = Table.AddColumn(H,"HasError",each flag([OtherIssues]+[BadDepartment]>0),Int64.Type),
+    J = Table.AddColumn(I,"AfterError",each flag([OtherIssues]+[StillBadDepartment]>0),Int64.Type),
+    K = Table.AddColumn(J,"Decision",each if [AfterError]=1 then "Review" else "Accept",type text),
+    Dates = Table.TransformColumnTypes(K,{{"HireDate",type date},{"LeavingDate",type date},{"DateOfBirth",type date}},"en-GB")
+in
+    Dates

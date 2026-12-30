@@ -1,0 +1,70 @@
+{
+  "raw_rows": 503,
+  "unique_ids": 500,
+  "extra_rows": 3,
+  "affected_before": 46,
+  "review_rows": 28,
+  "accepted_rows": 475,
+  "repaired_rows": 18,
+  "active_headcount": 439,
+  "left_employees": 36,
+  "active_departments": 5,
+  "before_rate": 0.09145129224652088,
+  "after_rate": 0.055666003976143144,
+  "before_score": 0.9085487077534791,
+  "after_score": 0.9443339960238568,
+  "flag_counts_before": {
+    "MissingEmail": 10,
+    "MissingPhone": 8,
+    "MissingDOB": 5,
+    "BadDepartment": 22,
+    "DuplicateID": 5,
+    "MissingID": 0
+  },
+  "flag_counts_after": {
+    "MissingEmail": 10,
+    "MissingPhone": 8,
+    "MissingDOB": 5,
+    "BadDepartment": 4,
+    "DuplicateID": 5,
+    "MissingID": 0
+  },
+  "active_by_department": {
+    "IT": 129,
+    "Sales": 108,
+    "Operations": 95,
+    "Finance": 65,
+    "HR": 42
+  },
+  "location_accepted": {
+    "Cork": 158,
+    "Dublin": 158,
+    "Galway": 159
+  },
+  "location_active": {
+    "Cork": 145,
+    "Dublin": 147,
+    "Galway": 147
+  },
+  "hire_year_counts": {
+    "2010": 32,
+    "2011": 33,
+    "2012": 33,
+    "2013": 33,
+    "2014": 32,
+    "2015": 32,
+    "2016": 31,
+    "2017": 31,
+    "2018": 31,
+    "2019": 31,
+    "2020": 31,
+    "2021": 31,
+    "2022": 31,
+    "2023": 31,
+    "2024": 32
+  },
+  "duplicate_groups": {
+    "EMP042": 3,
+    "EMP043": 2
+  }
+}

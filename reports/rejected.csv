@@ -1,0 +1,29 @@
+EmployeeID,RawDepartment,Email,Phone,DateOfBirth,HireDate,LeavingDate,EmploymentStatus,JobRole,Location,SourceRow,Copies,Department,MissingEmail,MissingPhone,MissingDOB,DuplicateID,MissingID,BadDepartment,StillBadDepartment,OtherIssues,HasError,AfterError,Decision
+EMP019,Unknown,EMP019@example.com,TEST-19,1989-05-12,2014-08-08,,Active,Developer,Cork,19,1,Unknown,0,0,0,0,0,1,1,0,1,1,Review
+EMP020,Unknown,EMP020@example.com,TEST-20,1990-05-12,2015-09-08,,Active,Sales Associate,Galway,20,1,Unknown,0,0,0,0,0,1,1,0,1,1,Review
+EMP021,Unknown,,TEST-21,1991-05-12,2016-10-08,,Active,Analyst,Dublin,21,1,Unknown,1,0,0,0,0,1,1,1,1,1,Review
+EMP022,Unknown,,TEST-22,1992-05-12,2017-11-08,,Active,Developer,Cork,22,1,Unknown,1,0,0,0,0,1,1,1,1,1,Review
+EMP023,Sales,,TEST-23,1993-05-12,2018-12-08,,Active,Sales Associate,Galway,23,1,Sales,1,0,0,0,0,0,0,1,1,1,Review
+EMP024,Finance,,TEST-24,1994-05-12,2019-01-08,,Active,Analyst,Dublin,24,1,Finance,1,0,0,0,0,0,0,1,1,1,Review
+EMP025,IT,,TEST-25,1995-05-12,2020-02-08,,Active,Developer,Cork,25,1,IT,1,0,0,0,0,0,0,1,1,1,Review
+EMP026,Operations,,TEST-26,1970-05-12,2021-03-08,2025-06-30,Left,Planner,Galway,26,1,Operations,1,0,0,0,0,0,0,1,1,1,Review
+EMP027,HR,,TEST-27,1971-05-12,2022-04-08,,Active,Recruiter,Dublin,27,1,HR,1,0,0,0,0,0,0,1,1,1,Review
+EMP028,Sales,,TEST-28,1972-05-12,2023-05-08,,Active,Sales Associate,Cork,28,1,Sales,1,0,0,0,0,0,0,1,1,1,Review
+EMP029,Operations,,,1973-05-12,2024-06-08,,Active,Planner,Galway,29,1,Operations,1,1,0,0,0,0,0,2,1,1,Review
+EMP030,IT,,,1974-05-12,2010-07-08,,Active,Developer,Dublin,30,1,IT,1,1,0,0,0,0,0,2,1,1,Review
+EMP031,Sales,EMP031@example.com,,1975-05-12,2011-08-08,,Active,Sales Associate,Cork,31,1,Sales,0,1,0,0,0,0,0,1,1,1,Review
+EMP032,Finance,EMP032@example.com,,1976-05-12,2012-09-08,,Active,Analyst,Galway,32,1,Finance,0,1,0,0,0,0,0,1,1,1,Review
+EMP033,IT,EMP033@example.com,,1977-05-12,2013-10-08,,Active,Developer,Dublin,33,1,IT,0,1,0,0,0,0,0,1,1,1,Review
+EMP034,Operations,EMP034@example.com,,1978-05-12,2014-11-08,,Active,Planner,Cork,34,1,Operations,0,1,0,0,0,0,0,1,1,1,Review
+EMP035,HR,EMP035@example.com,,1979-05-12,2015-12-08,,Active,Recruiter,Galway,35,1,HR,0,1,0,0,0,0,0,1,1,1,Review
+EMP036,Sales,EMP036@example.com,,1980-05-12,2016-01-08,,Active,Sales Associate,Dublin,36,1,Sales,0,1,0,0,0,0,0,1,1,1,Review
+EMP037,Operations,EMP037@example.com,TEST-37,,2017-02-08,,Active,Planner,Cork,37,1,Operations,0,0,1,0,0,0,0,1,1,1,Review
+EMP038,IT,EMP038@example.com,TEST-38,,2018-03-08,,Active,Developer,Galway,38,1,IT,0,0,1,0,0,0,0,1,1,1,Review
+EMP039,Sales,EMP039@example.com,TEST-39,,2019-04-08,2025-06-30,Left,Sales Associate,Dublin,39,1,Sales,0,0,1,0,0,0,0,1,1,1,Review
+EMP040,Finance,EMP040@example.com,TEST-40,,2020-05-08,,Active,Analyst,Cork,40,1,Finance,0,0,1,0,0,0,0,1,1,1,Review
+EMP041,IT,EMP041@example.com,TEST-41,,2021-06-08,,Active,Developer,Galway,41,1,IT,0,0,1,0,0,0,0,1,1,1,Review
+EMP042,Sales,EMP042@example.com,TEST-42,1986-05-12,2022-07-08,,Active,Sales Associate,Dublin,42,3,Sales,0,0,0,1,0,0,0,1,1,1,Review
+EMP043,HR,EMP043@example.com,TEST-43,1987-05-12,2023-08-08,,Active,Recruiter,Cork,43,2,HR,0,0,0,1,0,0,0,1,1,1,Review
+EMP042,Sales,EMP042@example.com,TEST-42,1986-05-12,2022-07-08,,Active,Sales Associate,Dublin,501,3,Sales,0,0,0,1,0,0,0,1,1,1,Review
+EMP042,Sales,EMP042@example.com,TEST-42,1986-05-12,2022-07-08,,Active,Sales Associate,Dublin,502,3,Sales,0,0,0,1,0,0,0,1,1,1,Review
+EMP043,HR,EMP043@example.com,TEST-43,1987-05-12,2023-08-08,,Active,Recruiter,Cork,503,2,HR,0,0,0,1,0,0,0,1,1,1,Review
